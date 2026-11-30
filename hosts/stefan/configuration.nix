@@ -20,11 +20,13 @@
     hostId = "bc0e4252";
     nftables.enable = true;
     firewall.trustedInterfaces = [ "incusbr0" ];
+    firewall.interfaces.tailscale0.allowedTCPPorts = [ 6667 6668 ]; # soju IRC and WebSocket
     firewall.allowedTCPPorts = [
       8443 # incus
       8765 # baikal
       9223 # karakeep
       5000 # tailnet tidaler webui
+      4000
       4391 # misc
     ];
   };
@@ -180,17 +182,20 @@
       environment.N8N_SECURE_COOKIE = "false";
     };
 
-    baikal = {
-      enable = true;
-      virtualHost = "cd.k4x.club";
-    };
-
     rustical = {
       enable = true;
       settings.http.bind = "[::]:4000";
     };
 
-    nginx.virtualHosts."cd.k4x.club".listen = [ { addr = "100.125.122.35"; port = 8765; } ]; # tailscale ip of stefan
+    soju = {
+      enable = true;
+      hostName = "irc.k4x.club";
+      listen = [
+        "irc+insecure://100.125.122.35:6667"
+        "ws+insecure://100.125.122.35:6668"
+      ];
+    };
+
   };
 
   haze.services = {
