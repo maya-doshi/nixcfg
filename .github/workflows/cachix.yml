@@ -24,9 +24,6 @@ jobs:
         include:
           - name: server
             command: nix build .#nixosConfigurations.stefan.config.system.build.toplevel
-          - name: desktop
-            command: |
-              nix build .#nixosConfigurations.logan.config.system.build.toplevel
 
     steps:
       - name: Checkout
