@@ -110,7 +110,7 @@
       group = "media";
       openFirewall = true;
       environmentFile = "/var/lib/navidrome/env";
-      plugins = with pkgs.navidromePlugins; [
+      withPlugins = p: with p; [
         apple-music
         listenbrainz-daily-playlist
       ];
