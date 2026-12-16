@@ -12,7 +12,7 @@
   boot.loader.efi.canTouchEfiVariables = true;
 
   nixpkgs.config.permittedInsecurePackages = [
-    "pnpm-9.15.9"
+    "pinchflat-2025.9.26"
   ];
 
   networking = {
